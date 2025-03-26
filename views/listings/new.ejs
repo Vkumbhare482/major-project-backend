@@ -1,0 +1,191 @@
+<!-- <% layout("layouts/boilerplate")-%>
+<body>
+    <div class="row"><div class="col-8 offset-2"><br><br>
+    <h1>Create A New Listing</h1>
+    <form
+    method="POST" 
+    action="/listings" 
+    novalidate 
+    class="needs-validation" 
+    enctype="multipart/form-data">
+        <div class="mb-3 ">
+            <label for="title" class="form-label">Title:</label>
+            <input name="listing[title]" placeholder="enter your title"type="text"class="form-control"required >
+            <div class="invalid-feedback">
+                Title is must!
+            </div>
+            <div class="valid-feedback">
+                Title Looks Good!
+            </div>
+        </div>
+       
+       <div class="mb-3 ">
+        <label for="description" class="form-label" >Description:</label>
+        <textarea type="text"name="listing[description]"placeholder="enter description" class="form-control" required></textarea>
+        <div class="valid-feedback">
+            Description looks Good!
+        </div>
+        <div class="invalid-feedback">
+            Description must be provided !
+        </div>
+       </div>
+    
+       <div class="mb-3 ">
+        <label for="image" class="form-label">Upload Listing Image: </label>
+        <input  type="file" name="listing[image]"  class="form-control">
+       </div>
+       <div class="mb-3  col-md-4 ">
+        <label for="price" class="form-label">price:</label>
+        <input name="listing[price]" placeholder="enter price" class="form-control  " required>
+        <div class="invalid-feedback">
+            Price Should Be Valid !
+        </div>
+       </div>
+       <div class="mb-3 col-md-4">
+        <label for="country" class="form-label ">Country:</label>
+        <input  type="text" name="listing[country]" placeholder="enter country"class="form-control"  required>
+        <div class="invalid-feedback">
+            Country Should Be Valid !
+        </div>
+       </div>
+       <div class="mb-3 ">     
+        <label for="location" class="form-label">Location:</label>
+        <input  type="text" name="listing[location]" placeholder="enter location" class="form-control" required  >
+        <div class="invalid-feedback">
+            Location Should Be Valid !
+        </div>
+       </div>
+       <div class="mb-3">
+       <button class="btn btn-dark add-btn">Add</button><br><br><br>
+    </div>
+    </form>
+</div></div>
+</body> -->
+
+
+<% layout("layouts/boilerplate")-%>
+
+<style>
+  /* General Page Styling */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+  }
+
+  /* Form Container */
+  .create-listing-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Form Title */
+  .create-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  /* Input Fields */
+  .form-control {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .form-control:focus {
+    border-color: #ff385c;
+    box-shadow: 0px 0px 5px rgba(255, 56, 92, 0.5);
+  }
+
+  /* Upload File Input */
+  .custom-file-input {
+    display: block;
+    border-radius: 8px;
+    padding: 10px;
+    background-color: #fff;
+    border: 1px solid #ddd;
+    cursor: pointer;
+  }
+
+  /* Buttons */
+  .btn-airbnb {
+    background-color: #ff385c;
+    color: white;
+    border-radius: 20px;
+    padding: 10px 18px;
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+    width: 100%;
+  }
+
+  .btn-airbnb:hover {
+    background-color: #d00a2d;
+  }
+</style>
+
+<body>
+  <div class="container">
+    <div class="create-listing-container">
+      <h2 class="create-title">Create A New Listing</h2>
+
+      <form method="POST" action="/listings" novalidate class="needs-validation" enctype="multipart/form-data">
+        
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input name="listing[title]" placeholder="Enter your title" type="text" class="form-control" required>
+          <div class="invalid-feedback">Title is required!</div>
+          <div class="valid-feedback">Looks good!</div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea name="listing[description]" placeholder="Enter description" class="form-control" rows="3" required></textarea>
+          <div class="invalid-feedback">Description must be provided!</div>
+          <div class="valid-feedback">Looks good!</div>
+        </div>
+
+        <!-- Upload Image -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload Listing Image</label>
+          <input type="file" name="listing[image]" class="form-control custom-file-input">
+        </div>
+
+        <!-- Price & Country -->
+        <div class="row">
+          <div class="mb-3 col-md-6">
+            <label for="price" class="form-label">Price (INR)</label>
+            <input name="listing[price]" placeholder="Enter price" type="number" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid price!</div>
+          </div>
+
+          <div class="mb-3 col-md-6">
+            <label for="country" class="form-label">Country</label>
+            <input name="listing[country]" placeholder="Enter country" type="text" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid country!</div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input name="listing[location]" placeholder="Enter location" type="text" class="form-control" required>
+          <div class="invalid-feedback">Enter a valid location!</div>
+        </div>
+
+        <!-- Add Listing Button -->
+        <div class="text-center mt-4">
+          <button class="btn btn-airbnb">Add Listing</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>

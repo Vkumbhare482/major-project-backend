@@ -1,0 +1,229 @@
+<!-- <% layout("layouts/boilerplate")-%>
+
+<body>
+    <div class="row mt-3">
+    <div class="col-8 offset-2">
+    <h1>Edit</h1>
+    <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+        <div class="mb-3">
+            <label 
+            for="title" 
+            class="form-label">Title</label>
+            <input 
+            name="listing[title]" 
+            value="<%= listing.title %>" 
+            type="text"
+            class="form-control"
+            required
+            >
+            <div class="invalid-feedback">
+                Title is must!
+            </div>
+        </div>
+        <div class="mb-3">
+            <label 
+            for="description" 
+            class="form-label">Description </label>
+            <input 
+            type="text" 
+            name="listing[description]" 
+            value="<%= listing.description %>"
+            class="form-control"
+            required
+            >
+            <div class="invalid-feedback">
+            Description should be enough!
+            </div>
+        </div>
+        <div class="mb-3">
+            <h6>Original Listing Image:</h6>
+            <img src="<%=originalImageUrl%>" >
+        </div>
+        <div class="mb-3">
+            <label 
+            for="Image" 
+            class="form-label">Upload Image file</label>
+            <input 
+            type="file" 
+            name="listing[image]" 
+            class="form-control">
+        </div>
+        <div class="row">
+        
+        <div class="mb-3 col-md-4">
+            <label 
+            for="price" 
+            class="form-label">price</label>
+            <input 
+            type="number" 
+            name="listing[price]" 
+            value="<%= listing.price %>"
+            class="form-control" required >
+            <div class="invalid-feedback">
+                Price should be valid!
+            </div>
+        </div>
+        <div class="mb-3 col-md-4">
+            <label 
+            for="country" 
+            class="form-label">Country</label>
+            <input 
+            type="text" 
+            name="listing[country]" 
+            value="<%= listing.country %>"
+            class="form-control" required >
+            <div class="invalid-feedback">
+                Country should be valid !
+            </div>
+        </div>
+    
+    </div>
+        <div class="mb-3">
+            <label 
+            for="location" 
+            class="form-label">Location</label>
+            <input 
+            type="text" 
+            name="listing[location]" 
+            value="<%= listing.location %>"
+            class="form-control" required>
+            <div class="invalid-feedback">
+                Location should be valid !
+            </div>
+        </div>
+        
+        <button class="btn edit-btn">Edit</button>
+    </form>
+    
+</div></div>
+           
+</body> -->
+
+<% layout("layouts/boilerplate")-%>
+
+<style>
+  /* General Page Styling */
+  body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f8f9fa;
+  }
+
+  /* Edit Form Container */
+  .edit-container {
+    max-width: 600px;
+    margin: 50px auto;
+    background: #fff;
+    padding: 30px;
+    border-radius: 12px;
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.1);
+  }
+
+  /* Form Title */
+  .edit-title {
+    text-align: center;
+    font-size: 26px;
+    font-weight: bold;
+    color: #333;
+    margin-bottom: 20px;
+  }
+
+  /* Input Fields */
+  .form-control {
+    border-radius: 8px;
+    padding: 10px;
+    border: 1px solid #ddd;
+    transition: all 0.3s ease-in-out;
+  }
+
+  .form-control:focus {
+    border-color: #ff385c;
+    box-shadow: 0px 0px 5px rgba(255, 56, 92, 0.5);
+  }
+
+  /* Image Preview */
+  .image-preview {
+    width: 100%;
+    max-width: 500px;
+    height: auto;
+    border-radius: 8px;
+    margin-top: 10px;
+  }
+
+  /* Buttons */
+  .btn-airbnb {
+    background-color: #ff385c;
+    color: white;
+    border-radius: 20px;
+    padding: 10px 18px;
+    transition: all 0.3s ease-in-out;
+    font-weight: bold;
+  }
+
+  .btn-airbnb:hover {
+    background-color: #d00a2d;
+  }
+</style>
+
+<body>
+  <div class="container">
+    <div class="edit-container">
+      <h2 class="edit-title">Edit Listing</h2>
+
+      <form method="POST" action="/listings/<%= listing._id %>?_method=PUT" novalidate class="needs-validation" enctype="multipart/form-data">
+        
+        <!-- Title -->
+        <div class="mb-3">
+          <label for="title" class="form-label">Title</label>
+          <input name="listing[title]" value="<%= listing.title %>" type="text" class="form-control" required>
+          <div class="invalid-feedback">Title is required!</div>
+        </div>
+
+        <!-- Description -->
+        <div class="mb-3">
+          <label for="description" class="form-label">Description</label>
+          <textarea name="listing[description]" class="form-control" rows="3" required><%= listing.description %></textarea>
+          <div class="invalid-feedback">Description should be meaningful!</div>
+        </div>
+
+        <!-- Original Image -->
+        <div class="mb-3">
+          <h6>Current Listing Image:</h6>
+          <img src="<%=originalImageUrl%>" class="image-preview">
+        </div>
+
+        <!-- Upload New Image -->
+        <div class="mb-3">
+          <label for="image" class="form-label">Upload New Image</label>
+          <input type="file" name="listing[image]" class="form-control">
+        </div>
+
+        <!-- Price & Country -->
+        <div class="row">
+          <div class="mb-3 col-md-6">
+            <label for="price" class="form-label">Price (INR)</label>
+            <input type="number" name="listing[price]" value="<%= listing.price %>" class="form-control" required>
+            <div class="invalid-feedback">Enter a valid price!</div>
+          </div>
+
+          <div class="mb-3 col-md-6">
+            <label for="country" class="form-label">Country</label>
+            <input type="text" name="listing[country]" value="<%= listing.country %>" class="form-control" required>
+            <div class="invalid-feedback">Country is required!</div>
+          </div>
+        </div>
+
+        <!-- Location -->
+        <div class="mb-3">
+          <label for="location" class="form-label">Location</label>
+          <input type="text" name="listing[location]" value="<%= listing.location %>" class="form-control" required>
+          <div class="invalid-feedback">Location is required!</div>
+        </div>
+
+        <!-- Save Button -->
+        <div class="text-center mt-4">
+          <button class="btn btn-airbnb">Save Changes</button>
+        </div>
+      </form>
+    </div>
+  </div>
+</body>
