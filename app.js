@@ -1,3 +1,5 @@
+
+
 if(process.env.NODE_ENV != "production"){
    require('dotenv').config();
 }
@@ -25,7 +27,8 @@ const reviewRouter = require("./routes/review.js");
 const { maxHeaderSize } = require("http");
 const userRouter = require("./routes/user.js") ;
 
-const dbUrl = process.env.DB_URL || "mongodb://localhost:27017/rental";
+const dbUrl = process.env.MONGO_URI;
+
 
 main().then(()=>{
     console.log("connected to db")
@@ -49,7 +52,7 @@ const store = MongoStore.create({
     crypto:{
         secret:process.env.SECRET,
     },
-    touchAfter: 24*60*60
+    // touchAfter: 24*60*60
 });
 
 store.on("error",()=>{
@@ -88,14 +91,14 @@ app.use((req,res,next)=>{
     next();
 });
 
-// app.get("/demouser",async(req,res)=>{
-//     let fakeUser = new User({
-//         email:"student@gmail.com",
-//         username:"delta student"
-//     });
-//       let registeredUser = await User.register(fakeUser,"helloworld");
-//       res.send(registeredUser);
-// });
+app.get("/demouser",async(req,res)=>{
+    let fakeUser = new User({
+        email:"student@gmail.com",
+        username:"delta student"
+    });
+      let registeredUser = await User.register(fakeUser,"helloworld");
+      res.send(registeredUser);
+});
 
 
 app.use("/listings",listingRouter);
